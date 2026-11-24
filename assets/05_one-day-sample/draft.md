@@ -3,7 +3,6 @@ marketing: M06
 series_step: 1
 status: draft
 channel: Zenn
-source: Kamakura article/marketing/M06_one-day-sample/draft.md @ f3b4d69
 ---
 
 # ビットコインの板情報と約定履歴、1日分で何ができる？

@@ -3,7 +3,6 @@ marketing: M09
 series_step: 2
 status: draft
 channel: Zenn
-source: Kamakura article/marketing/M09_search-language/draft.md @ f3b4d69
 ---
 
 # 「暗号資産」と「仮想通貨」、「板情報」と「L2」— 同じものを指す言葉と、指さない言葉
