@@ -58,10 +58,11 @@ frontmatter field (it ends in the Zenn slug) or the Zenn 自動デプロイ tabl
 
 Number fixes in published articles are made in place, with no 訂正 notice.
 
-## Writing rules for every article
+## Writing rules for articles 01 onward
 
-These apply to every draft in `assets/`, published ones included (owner,
-2026-11-27). A change to a published draft is a correction: regenerate its
+These apply to articles 01 onward in `assets/`, published ones included (owner,
+2026-11-27). Article 00 (`00_kamakura-sampo`, 鎌倉散歩) is exempt from both
+the common closing and section-number rules. A change to a published draft is a correction: regenerate its
 `articles/<slug>.md` as above.
 
 1. **Common closing.** The body ends with this exact sentence, once, then a

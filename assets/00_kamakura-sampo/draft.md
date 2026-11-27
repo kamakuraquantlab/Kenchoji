@@ -15,7 +15,7 @@ canonical_url: https://zenn.dev/kamakuraquant/articles/2679ccc6c71416
 
 その置き場所として、ここを使うことにしました。
 
-## 1. なぜ書くのか
+## なぜ書くのか
 
 国内取引所について、数字で書かれたものがほとんどありません。
 
@@ -34,7 +34,7 @@ canonical_url: https://zenn.dev/kamakuraquant/articles/2679ccc6c71416
 思いつきや一般論ではなく、手元のデータで確かめられた範囲のことだけを書きます。
 うまくいかなかった仮説も、そのまま書きます。
 
-## 2. 歩く
+## 歩く
 
 鎌倉のあたりが好きで、気づけばまた歩いています。
 考えごとは、たいてい歩いているときに片がつきます。
@@ -57,7 +57,7 @@ canonical_url: https://zenn.dev/kamakuraquant/articles/2679ccc6c71416
 冬のよく晴れた日には、稲村ヶ崎のあたりで富士山が見えます。
 海の向こうに、白い三角形がひとつ。
 
-## 3. 山と海のあいだで
+## 山と海のあいだで
 
 不思議なもので、机の前では出てこない答えが、歩いていると出てきます。
 山の道でも、海沿いでも。
@@ -75,7 +75,7 @@ canonical_url: https://zenn.dev/kamakuraquant/articles/2679ccc6c71416
 
 景色が無駄になることはありません。いつ行っても、同じようにそこにありますから。
 
-## 4. これから
+## これから
 
 次の記事から、測ったことを順番に書いていきます。
 
@@ -87,8 +87,3 @@ canonical_url: https://zenn.dev/kamakuraquant/articles/2679ccc6c71416
 
 どれも、数字はすべて手元のデータから出したものです。
 再現できるように、分析に使ったコードと集計結果も一緒に公開します。
-
-使ったデータの収録範囲（マーケット、期間、欠測）とファイル仕様は [Market Archive](https://kamakuraquantlab.jp/tsurugaoka/) に、Komachi と Hase の使い方は[ツールのページ](https://kamakuraquantlab.jp/tool/)にまとめています。
-
-*データ: 鎌倉クオンツラボ*  
-*測定コードと出力: [GitHub](https://github.com/kamakuraquantlab/Kenchoji/tree/main/assets/00_kamakura-sampo)*
