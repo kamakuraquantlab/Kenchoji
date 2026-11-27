@@ -6,9 +6,18 @@
 
 ## 公開までの流れ
 
-最終確認を終えた記事本文と、公開可能な分析スクリプト・図表・集計結果をこのリポジトリに置き、Zenn に公開します。
+記事の起草は非公開のリポジトリ（Kamakura `article/`）で行い、このリポジトリでは新しい記事を書き始めません。
 
-記事ごとに `assets/NN_slug/` を用意し、確定した本文を `draft.md` に置きます。
+1. 非公開リポジトリで人と反復し、人が完成度95%と承認します。
+2. 人が移管の時期を明示して判断したら、記事のフォルダをこのリポジトリの `assets/NN_slug/` へ移動します（コピーではなく移動で、非公開側に正本を残しません）。以後の正本は `assets/NN_slug/draft.md` です。
+3. このリポジトリは公開リポジトリです。移動してもローカルにある間はネットに出ませんが、push すると Zenn に未公開でも GitHub 上で誰でも読めます。push は人の承認があるときだけ行います。
+4. `assets/` で人と一緒に、日本語の仕上げ、スクリプトの再現性、リンクを最終確認します。
+5. 人が公開を承認してから `articles/<slug>.md` を作り、下の「Zenn 自動デプロイ」の手順で公開します。
+6. 公開後の訂正は `assets/` の正本で行い、同じ slug の `articles/` を再生成して、承認された push で Zenn を更新します。
+
+`assets/05_one-day-sample/`・`assets/06_terminology/` と、対応する `articles/` の2ファイルは、この流れより前からある既存 slug のため、そのままの配置を保ちます。05は2026-11-27に公開承認済み、06は `published: false` のままです。
+
+記事ごとの `assets/NN_slug/` には、本文を `draft.md` に置きます。
 分析を伴う記事には、スクリプト、必要なライブラリ、実行方法、測定対象の期間を記載します。
 本文には、スクリプトの置き場所として**このリポジトリの該当ディレクトリの URL** を書きます。
 下書きのままのリポジトリ内パス（`assets/NN_slug/`）では、Zenn の読者は辿り着けません。
@@ -27,6 +36,7 @@
 | 同じ銘柄でもボラティリティは同じか？ Binance と国内市場を測定間隔で比べる | 2026-10-03 | [読む](https://zenn.dev/kamakuraquant/articles/c054d44d00f04e) | [本文](assets/02_volatility-estimation/draft.md)・[スクリプトと集計結果](assets/02_volatility-estimation/) |
 | その値動きは、取引コストを超えられるか | 2026-10-29 | [読む](https://zenn.dev/kamakuraquant/articles/8426db0c74ebf1) | [本文](assets/03_spread-vol-triple-barrier/draft.md)・[スクリプトと集計結果](assets/03_spread-vol-triple-barrier/) |
 | Binance の先行は 1 年で変わったか — 2025 年 8 月と 2026 年 8 月を 100 ms で比べる | 2026-11-18 | [読む](https://zenn.dev/kamakuraquant/articles/1291db5844632f) | [本文](assets/04_binance-lead-lag/draft.md)・[スクリプトと集計結果](assets/04_binance-lead-lag/) |
+| Komachi で1日分のデータを取ってきて遊ぶ | 2026-11-27 | [読む](https://zenn.dev/kamakuraquant/articles/97a9941e5c0b0a) | [本文](assets/05_one-day-sample/draft.md)・[スクリプトと図](assets/05_one-day-sample/) |
 
 プロローグは今後の執筆方針を紹介する記事のため、分析スクリプトや数値の検証結果はありません。
 
@@ -47,3 +57,4 @@ Zenn の GitHub 連携による自動デプロイを有効にしています。
 | [articles/c054d44d00f04e.md](articles/c054d44d00f04e.md) | [assets/02_volatility-estimation/](assets/02_volatility-estimation/) | https://zenn.dev/kamakuraquant/articles/c054d44d00f04e |
 | [articles/8426db0c74ebf1.md](articles/8426db0c74ebf1.md) | [assets/03_spread-vol-triple-barrier/](assets/03_spread-vol-triple-barrier/) | https://zenn.dev/kamakuraquant/articles/8426db0c74ebf1 |
 | [articles/1291db5844632f.md](articles/1291db5844632f.md) | [assets/04_binance-lead-lag/](assets/04_binance-lead-lag/) | https://zenn.dev/kamakuraquant/articles/1291db5844632f |
+| [articles/97a9941e5c0b0a.md](articles/97a9941e5c0b0a.md) | [assets/05_one-day-sample/](assets/05_one-day-sample/) | https://zenn.dev/kamakuraquant/articles/97a9941e5c0b0a |

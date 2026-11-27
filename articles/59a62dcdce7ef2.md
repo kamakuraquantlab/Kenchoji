@@ -352,10 +352,13 @@ python analysis.py --start 2026-06-01 --days 28
 手数料変更の検証には別途、bitbank BTC・XRP の 2025 年 11 月〜2026 年 3 月の板履歴が必要です。
 必要なデータをそろえたうえで、`analysis.py`、`fee_change.py`、`total_cost.py`、`derived.py`、`plots.py` の順に実行してください。
 
-使ったデータの収録範囲（マーケット、期間、欠測）とファイル仕様は [Market Archive](https://kamakuraquantlab.jp/tsurugaoka/) に、Komachi と Hase の使い方は[ツールのページ](https://kamakuraquantlab.jp/tool/)にまとめています。
-
 ---
 
-*データ: 鎌倉クオンツラボ。Binance Vision の公開約定データだけでは板スプレッドは再現できません。Binance の板履歴は別途必要です。*
-*測定コードと出力: <https://github.com/kamakuraquantlab/Kenchoji/tree/main/assets/01_spread-vs-fees>（各スクリプトの役割は 7.2 節の表）*
+*Binance Vision の公開約定データだけでは板スプレッドは再現できません。Binance の板履歴は別途必要です。*
+*各スクリプトの役割は 7.2 節の表にあります。*
 *手数料率は測定値ではなく入力値です（`total_cost.py` の `FEES`）。*
+
+使ったデータの収録範囲（マーケット、期間、欠測）とファイル仕様は [Market Archive](https://kamakuraquantlab.jp/tsurugaoka/) に、Komachi と Hase の使い方は[ツールのページ](https://kamakuraquantlab.jp/tool/)にまとめています。
+
+*データ: 鎌倉クオンツラボ*  
+*測定コードと出力: [GitHub](https://github.com/kamakuraquantlab/Kenchoji/tree/main/assets/01_spread-vs-fees)*

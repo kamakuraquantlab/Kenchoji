@@ -1,19 +1,23 @@
 ---
 marketing: M06
 series_step: 1
-status: draft
+status: published
 channel: Zenn
+canonical_url: https://zenn.dev/kamakuraquant/articles/97a9941e5c0b0a
+published_at: 2026-11-27
 ---
 
 # Komachi で1日分のデータを取ってきて遊ぶ
 
-今回はクオンツ研究からひと休みして、Komachi で取ってきたデータファイルそのものを覗いてみます。使うのは2026年6月14日（日曜、日本時間）の1日分です。GMOコインの取引所レバレッジ BTC/JPY（`GMO:BTC_JPY`）の板と約定を開き、価格と約定数量、スプレッドとボラティリティを図にします。最後に同じ日の Binance Spot BTC/USDT（`BINANCE:BTC_USDT`）の板を1ファイル加えて、2つの市場の気配を並べます。
+これまではクオンツ研究の記事を書いてきましたが、これからは研究の記事と並行して、取引システム開発の知見も発信していきます。システム開発の記事では、バックテストの構築、戦略の実装、本番運用の実践を扱っていく予定です。
 
-## Komachi の準備
+今回はその初回として、Komachi で取ってきたデータファイルそのものを覗き、データの構造と読み方、可視化の仕方を紹介します。使うのは2026年6月14日（日曜、日本時間）の1日分です。GMOコインの取引所レバレッジ BTC/JPY（`GMO:BTC_JPY`）の板と約定を開き、価格と約定数量、スプレッドとボラティリティを図にします。最後に同じ日の Binance Spot BTC/USDT（`BINANCE:BTC_USDT`）の板を1ファイル加えて、2つの市場の気配を並べます。
+
+## 1. Komachi の準備
 
 Komachi の導入は、README の[クイックスタート](https://github.com/kamakuraquantlab/Komachi#1-クイックスタート)をご参照ください。README には[AI エージェントに任せる](https://github.com/kamakuraquantlab/Komachi#6-ai-エージェントに任せる)節もあり、Claude Code や Codex などのエージェントと一緒に導入を進められます。
 
-## 1日分を取ってくる
+## 2. 1日分を取ってくる
 
 データは Komachi の保存先に置かれます。保存先は初期設定で決めたディレクトリです（既定は `$HOME/kamakuraquantlab-data`）。この記事のパスはこの既定値で示します。変更している場合は、ご自身の保存先に読み替えてください。
 
@@ -27,7 +31,7 @@ komachi import   --market GMO:BTC_JPY --start 2026-06-14 --days 1
 - `komachi download` は、鎌倉クオンツラボが収録したデータを取ってきます。Coincheck と bitbank の市場では、板（`OrderBook`）と約定（`Trade`）の両方が収録データです。`GMO:BTC_JPY` と `BINANCE:BTC_USDT` で取ってくるのは板です（Komachi の README にある `komachi markets` の表示例では、この2市場の dataset は `OrderBook` です）。
 - `komachi import` は、取引所自身が公開している約定の履歴を取り込みます。Komachi が対応しているのは Binance と GMOコインで、GMO は[取引履歴データ](https://api.coin.z.com/data/trades/)、Binance は Binance Vision の日次ファイルが取り込み元です。取り込むのは約定（`Trade`）だけです。
 
-## どこに何が置かれたか
+## 3. どこに何が置かれたか
 
 `local` で、保存先に何があるかを確かめます。
 
@@ -54,7 +58,7 @@ $HOME/kamakuraquantlab-data/bronze/dataset=Trade/exchange=GMO/symbol=BTC_JPY/dat
 
 `date=2026-06-14` は JST の1日で、UTC では6月13日15時から6月14日15時の直前までにあたります。ファイルの中の時刻 `ts` は UTC の Unix 秒（小数部あり）です。
 
-### 約定（Trade）
+### 3.1 約定（Trade）
 
 `decode` は列の型と先頭の行を、そのまま表示します。
 
@@ -103,7 +107,7 @@ first 5 of 19,675. Use --rows N, or --tail for the end of the day.
 
 この日の約定は19,675行です。先頭の3行は同じミリ秒に価格の異なる売りが並んでいます。1つの売り注文が板の複数の段に当たったようにも見えますが、注文を識別する列はないので、同じ注文かどうかはこのファイルからは判別できません。
 
-### 板（OrderBook）
+### 3.2 板（OrderBook）
 
 板の1行は、ある時刻の買い気配（bid）と売り気配（ask）を、価格の段ごとに並べたスナップショットです。
 
@@ -152,7 +156,7 @@ first 5 of 169,850. Use --rows N, or --tail for the end of the day.
 
 板には売り・買いそれぞれ20段の気配が入っていますが、ここでは最良買い気配と最良売り気配だけを表示しています。
 
-## 価格と約定数量を並べる
+## 4. 価格と約定数量を並べる
 
 Komachi には作図の機能がないので、図は短い Python スクリプト（後述の `plot.py`）で描きます。ファイルの場所を Komachi に尋ね、読み込みと作図を pandas と Matplotlib で行います。
 
@@ -165,7 +169,7 @@ Komachi には作図の機能がないので、図は短い Python スクリプ�
 
 この10分間の約定は151件（買い74件、売り77件）、合計4.234 BTC でした。いちばん高い棒は12:44:50〜12:45:00の1.515 BTC で、ほとんどが買いです。上段でも、同じ時刻に価格の違う買いの約定が縦に並び、その直後に気配が上に動いています。約定は数件の大きな塊に集まり、その間の数十秒は約定のない時間が続きます。1日全体の約定数量は335.757 BTC でした。
 
-## スプレッドとボラティリティを1枚に
+## 5. スプレッドとボラティリティを1枚に
 
 同じ板から、スプレッドと実現ボラティリティを1分単位で求めて重ねました。どちらもベーシスポイント（bps、1 bps＝0.01%）なので、同じ縦軸に描けます。
 
@@ -178,7 +182,7 @@ Komachi には作図の機能がないので、図は短い Python スクリプ�
 
 この日のスプレッドの中央値は1.78 bps、30分ボラティリティの中央値は14.4 bps、最大は43.6 bpsでした。スプレッドは1日を通しておおむね4 bps以下に収まっています。一方、ボラティリティは時間帯によって3倍以上動きます。ボラティリティの値は1分という測定間隔と30分という窓を選んだ結果で、[ボラティリティの記事](https://zenn.dev/kamakuraquant/articles/c054d44d00f04e)で見たとおり、間隔を変えれば水準も変わります。
 
-## もう1ファイル、同じ日の Binance を加える
+## 6. もう1ファイルで、Binance との関係を調べる
 
 GMO だけを眺めていると、この値動きが国内だけのものか、海外の市場と一緒に動いているのかが気になってきます。同じ日の Binance の板を1ファイル加えて、関係を見てみましょう。
 
@@ -217,7 +221,7 @@ first 5 of 856,710. Use --rows N, or --tail for the end of the day.
 
 Binance の板は0.1秒間隔で、この日は856,710行でした。
 
-### 2つの市場の気配を1つのグラフに
+### 6.1 2つの市場の気配を1つのグラフに
 
 GMO はレバレッジ取引の円建て、Binance は現物の USDT 建てです。通貨が違うので、価格をそのまま同じ軸に載せることはできません。そこで、市場ごとに自分自身の基準の仲値を決め、そこからの対数の差を bps で表しました。
 
@@ -229,7 +233,7 @@ GMO はレバレッジ取引の円建て、Binance は現物の USDT 建てで�
 
 時間帯は、価格と約定数量の図と同じ10分間です。Binance の bid と ask はほぼ1本に重なって見えます。この10分間のスプレッドの中央値は Binance が0.002 bps（呼値の0.01 USDT）、GMO が2.60 bpsでした。12:43台の下落や12:47台の上昇のように、大きな動きは両市場でほぼ同じ時間帯に現れています。一方、線の上下の位置の差、たとえば GMO の線が Binance の線より上にある時間は、この図では解釈しません。その差には、基準とした時点の仲値の取り方、円と USDT の為替、レバレッジ取引と現物の価格差が混ざっていて、この図からは区別できないからです。
 
-### 1日のリード・ラグ
+### 6.2 1日のリード・ラグ
 
 この日1日について、両市場の1秒ごとの仲値リターンを作り、Binance 側を前後にずらして GMO 側との相関を計算しました。
 
@@ -242,7 +246,7 @@ GMO はレバレッジ取引の円建て、Binance は現物の USDT 建てで�
 
 相関はラグ0秒で0.365、+1秒で0.391と、この2点に集中しています。−1秒（GMO が先）は0.084、それ以外のラグは0.07未満でした。1日分だけで検定もしていないので、これは読み方の例です。1秒刻みでは秒未満の先行の位置は分かりません。100ミリ秒刻みでの測定は[リード・ラグの記事](https://zenn.dev/kamakuraquant/articles/1291db5844632f)で扱っています。
 
-## 自分で確かめるには
+## 7. 自分で確かめるには
 
 図と数値は、スクリプト1本で作りました。上の `download` と `import` で保存先に3つのファイルがそろった後、作業用のディレクトリに `plot.py` を保存し、そこで実行します。
 
@@ -258,8 +262,7 @@ python plot.py --out output
 
 [図の生成コード](https://github.com/kamakuraquantlab/Kenchoji/blob/main/assets/05_one-day-sample/plot.py) · [ラグ別相関](https://github.com/kamakuraquantlab/Kenchoji/blob/main/assets/05_one-day-sample/output/lead-lag.csv) · [記録した実行結果](https://github.com/kamakuraquantlab/Kenchoji/blob/main/assets/05_one-day-sample/output/plot.log)
 
-Komachi のファイル形式やコマンドは [Komachi](https://github.com/kamakuraquantlab/Komachi) に、データの範囲は [kamakuraquantlab.jp](https://kamakuraquantlab.jp/) にまとめています。
+使ったデータの収録範囲（マーケット、期間、欠測）とファイル仕様は [Market Archive](https://kamakuraquantlab.jp/tsurugaoka/) に、Komachi と Hase の使い方は[ツールのページ](https://kamakuraquantlab.jp/tool/)にまとめています。
 
-## 次の問いへ
-
-1日分を開くと、同じものがいくつもの名前で呼ばれていることに気づきます。GMO は約定のファイルを「取引履歴」と呼び、ここでは「板」を `bid0_price` のような列として読みました。BTC/JPY という表記も、現物とレバレッジのどちらを指すかは書き分けないと分かりません。次の回では計算を休み、記事やデータで使う言葉が、どこまで同じものを指し、どこから別のものになるかを整理します。
+*データ: 鎌倉クオンツラボ*  
+*測定コードと出力: [GitHub](https://github.com/kamakuraquantlab/Kenchoji/tree/main/assets/05_one-day-sample)*
