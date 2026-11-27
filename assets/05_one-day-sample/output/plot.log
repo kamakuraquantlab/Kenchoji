@@ -1,0 +1,7 @@
+GMO:BTC_JPY 2026-06-14: 19675 trades in file (side 0=buy, 1=sell), total size 335.7570 BTC
+window 12:40-12:50 JST: 1174 snapshots (incl. 1 before), 151 trades (buy 74, sell 77), 4.2340 BTC, 60 bars of 10 s, max bar 1.5150 BTC
+GMO:BTC_JPY 2026-06-14: quoted minutes 1440/1440, spread median 1.78 bps, vol median 14.4 bps (max 43.6), vol values 1410
+GMO:BTC_JPY window base mid 10337642.5000 at 12:39:59.989000, 1174 snapshots, median spread 2.599 bps
+BINANCE:BTC_USDT window base mid 64483.7850 at 12:39:59.914000, 5933 snapshots, median spread 0.002 bps
+GMO:BTC_JPY 2026-06-14: 169850 valid snapshots, quoted seconds 86157/86400
+BINANCE:BTC_USDT 2026-06-14: 856710 valid snapshots, quoted seconds 86396/86400
