@@ -5,9 +5,14 @@ status: published
 channel: Zenn
 canonical_url: https://zenn.dev/kamakuraquant/articles/97a9941e5c0b0a
 published_at: 2026-11-27
+category: 取引システム開発・運用
+topics: ["取引システム", "python", "データ分析", "暗号資産", "parquet"]
+type: tech
 ---
 
 # Komachi で1日分のデータを取ってきて遊ぶ
+
+この記事は、連載の分類では「取引システム開発・運用」にあたります。
 
 これまではクオンツ研究の記事を書いてきましたが、これからは研究の記事と並行して、取引システム開発の知見も発信していきます。システム開発の記事では、バックテストの構築、戦略の実装、本番運用の実践を扱っていく予定です。
 

@@ -5,9 +5,14 @@ status: published
 channel: Zenn
 published_at: 2026-10-03
 canonical_url: https://zenn.dev/kamakuraquant/articles/c054d44d00f04e
+category: クオンツ研究
+topics: ["クオンツ研究", "暗号資産", "データ分析", "ボラティリティ", "時系列分析"]
+type: tech
 ---
 
 # 同じ銘柄でもボラティリティは同じか？ Binance と国内市場を測定間隔で比べる
+
+この記事は、連載の分類では「クオンツ研究」にあたり、市場データから立てた問いを数字で確かめます。
 
 **同じ BTC でも、取引する市場が違えばボラティリティは違うのでしょうか。**
 

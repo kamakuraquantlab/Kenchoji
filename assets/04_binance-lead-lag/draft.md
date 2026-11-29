@@ -5,9 +5,14 @@ status: published
 channel: Zenn
 published_at: 2026-11-18
 canonical_url: https://zenn.dev/kamakuraquant/articles/1291db5844632f
+category: クオンツ研究
+topics: ["クオンツ研究", "暗号資産", "時系列分析", "データ分析", "binance"]
+type: tech
 ---
 
 # Binance の先行は 1 年で変わったか — 2025 年 8 月と 2026 年 8 月を 100 ms で比べる
+
+この記事は、連載の分類では「クオンツ研究」にあたり、市場データから立てた問いを数字で確かめます。
 
 **要旨。** Binance の BTC・ETH・XRP 現物と、GMO の同銘柄レバレッジ市場を、2025 年 8 月と 2026 年 8 月で比較しました。100 ms 単位の相関曲線のピークは、BTC が 500 → 500 ms、ETH が 600 → 500 ms、XRP が 600 → 500 ms。ピークは 1 年後も 500〜600 ms の帯にありました。一方、Binance の値動きと GMO の次の 1 秒の値動きとの相関は、BTC で 0.426 → 0.310、ETH で 0.545 → 0.432、XRP で 0.508 → 0.423 と、3 銘柄すべてで低下しました。
 

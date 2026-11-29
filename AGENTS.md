@@ -44,11 +44,21 @@ frontmatter field (it ends in the Zenn slug) or the Zenn 自動デプロイ tabl
 1. Edit `assets/NN_slug/draft.md`. Never edit the body of `articles/*.md` by hand.
 2. Only after the owner approves publication (or, once published, a
    correction), regenerate `articles/<slug>.md` from the draft:
-   - keep the existing Zenn frontmatter of `articles/<slug>.md` as is;
+   - keep the existing Zenn frontmatter of `articles/<slug>.md` as is, except
+     `type:` and the selected five `topics:` below;
    - replace everything below it with the draft body, minus the draft's own
      frontmatter (`slate`, `publish`, `status`, …) and minus the leading `# title`
      line (Zenn shows `title` from frontmatter; the body has no H1);
-   - if the draft's H1 title changed, update `title:` to match.
+   - if the draft's H1 title changed, update `title:` to match;
+   - copy the draft's selected `type:` and all five `topics:` to the generated
+     frontmatter. Topics consist of exactly one series category tag first and
+     four article-specific words. Replace the old list; do not append a sixth
+     topic or ask the owner to choose a slot again. Do not copy internal
+     `category:`, and preserve `published`, publication dates and the slug.
+     The owner's 2026-11-29 topics request authorizes updating only these
+     metadata fields locally in the existing seven article files; their body
+     sync and any push still require the usual approval.
+
 3. Check the two files agree: the body of `articles/<slug>.md` must equal the draft
    body without its frontmatter and H1.
 4. Commit and push to `main` when the owner approves the push. The push is the
@@ -58,15 +68,39 @@ frontmatter field (it ends in the Zenn slug) or the Zenn 自動デプロイ tabl
 
 Number fixes in published articles are made in place, with no 訂正 notice.
 
+## Three categories (owner, 2026-11-29)
+
+Source of truth: Kamakura `plan/03_article-writing.md` §1.1 rule 8. Every
+article, 00 included, belongs to exactly one category, says so in a short
+sentence in its introduction, and carries `category: <名称>` and one category
+tag plus four article-specific words in `topics:` (five in total). Set
+`type: idea` for current 00/06 and `type: tech` for the others. Zenn has native
+Tech/Idea categories via `type`; it has no custom `category:` field. The draft
+`category:` is internal and never copied to Zenn. Last verified 2026-11-29:
+[CLI guide](https://zenn.dev/zenn/articles/zenn-cli-guide),
+[Tech/Idea guide](https://zenn.dev/tech-or-idea).
+
+| # | 名称 | Tag | Covers | Here |
+|---|---|---|---|---|
+| 1 | クオンツ研究 | `クオンツ研究` | market analysis, quantitative tests, strategy and hypothesis research | 01, 02, 03, 04 |
+| 2 | 取引システム開発・運用 | `取引システム` | data loading, backtests, strategy implementation, system internals, production operation | 05 |
+| 3 | 番外編 | `番外編` | walks, word choice, behind-the-scenes pieces | 00, 06 |
+
+Category 3 is not forced into a Komachi reproduction guide or the common
+closing sentence. Applying the tag to Zenn is step 2 of the procedure above.
+
 ## Writing rules for articles 01 onward
 
 These apply to articles 01 onward in `assets/`, published ones included (owner,
 2026-11-27). Article 00 (`00_kamakura-sampo`, 鎌倉散歩) is exempt from both
-the common closing and section-number rules. A change to a published draft is a correction: regenerate its
+the common closing and section-number rules. Since 2026-11-29 the common
+closing **sentence** is limited to categories 1 and 2; 06 (番外編) keeps the
+two credit lines and section numbers. A change to a published draft is a correction: regenerate its
 `articles/<slug>.md` as above.
 
-1. **Common closing.** The body ends with this exact sentence, once, then a
-   blank line and the two final credit lines, which are the last lines. Do not
+1. **Common closing.** In categories 1 and 2 the body ends with this exact
+   sentence, once, then a blank line and the two final credit lines, which are
+   the last lines (06: the credit lines only). Do not
    end with a `次の問いへ` section or a preview of the next article; the
    reproduction guide, references, data notes and article-specific caveats come
    before the sentence. The credit lines are identical in every article (both
@@ -121,11 +155,12 @@ starts when the owner has moved one into `assets/`.
    For first-party navigation, link to the [official homepage](https://kamakuraquantlab.jp/)
    or public [Komachi](https://github.com/kamakuraquantlab/Komachi), plus the two
    links of the common closing sentence below. Keep the
-   article focused on market data and reproducible work. Include the reproduction
-   guide before the common closing sentence, and follow the two writing rules
-   below.
+   article focused on market data and reproducible work. In categories 1 and
+   2, include the reproduction guide before the common closing sentence; follow
+   the category rule and the two writing rules below.
 3. After the owner approves publication, pick the Zenn slug and create
-   `articles/<slug>.md` with Zenn frontmatter and the body generated as above.
+   `articles/<slug>.md` with Zenn frontmatter (its `type` and five `topics`
+   copied from the draft, including one category tag) and the body generated as above.
 4. After publishing: set `canonical_url` and `published_at` in the draft's
    frontmatter, and add a row to both tables in `README.md` (公開済みの記事 and
    Zenn 自動デプロイ).
