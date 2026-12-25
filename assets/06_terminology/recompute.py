@@ -35,7 +35,7 @@ def main() -> int:
     bad = 0
     for title, keys in GROUPS:
         print(f"\n## {title}")
-        print("語 | 入力した検索 | 保持（残った行/表示行） | 入力せず候補に出た検索 | タイトル・説明に出た検索")
+        print("語 | 語を検索文字列に入れた検索 | 語を検索文字列に入れたとき、候補の行にその語が残った割合 | 語が検索文字列に入っていなくて、候補に出た検索 | 語が検索文字列に入っていなくて、タイトル・説明に出た検索")
         for key in keys:
             t = terms[key]
             rate = t["kept"] / t["shown"]

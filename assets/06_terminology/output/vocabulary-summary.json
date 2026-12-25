@@ -3,14 +3,49 @@
   "observed_end": "2026-11-29",
   "round_count": 111,
   "searches": 2130,
-  "source_head": "8dc1b2c533553a5ae40a39c9d57c75665f94542d",
-  "source_files": {
-    "evidence/vocab/v2/ja/tally.json": "ebac9df9209f10fc50d4fdc51c271979189c5dcab4525a5b081d3a6be9f791e2",
-    "evidence/vocab/v2/ja/direction.md": "8fb1ba5f1231552157868618507dd93f2cea4b7cde9f901420e2a7a2279e680e",
-    "tools/vocab_loop.py": "56cbea9d9364c5c3d6c7e08da0fa51d6f8ddd99302543c5650ab5c7d22605ae6",
-    "docs/vocab-loop.md": "4bd96c5a8e59e4f123396ce49ecc06d4fcadaa2b85026b7bf9f5d79375bf9b46",
-    "docs/presence/proposal-2026-11-19.md": "bc1fc92f0d019d7687a3a79dccb9f8c7424c53a87949dde97b6fed6287b034eb",
-    "docs/presence/proposal-2026-11-20.md": "3b6d8e6d8146200a4f84ed6c84acc3113400c36c9abcfff68bbe489f9ae37c56"
+  "autocomplete_fallback": {
+    "searches": 20,
+    "searches_with_lines": 8,
+    "lines": 25,
+    "all_autocomplete_lines": 7514,
+    "terms_changed_if_excluded": [
+      "仮想通貨",
+      "暗号資産",
+      "板",
+      "板情報",
+      "フル板",
+      "eth",
+      "コインチェック"
+    ],
+    "max_rate_change_points": 0.3
+  },
+  "schedule_observed": {
+    "searches_by_day": {
+      "2026-11-18": 103,
+      "2026-11-19": 387,
+      "2026-11-20": 190,
+      "2026-11-21": 240,
+      "2026-11-22": 230,
+      "2026-11-23": 210,
+      "2026-11-24": 210,
+      "2026-11-25": 40,
+      "2026-11-27": 240,
+      "2026-11-28": 180,
+      "2026-11-29": 100
+    },
+    "start_gap_s_within_round_from_2026-11-19_under_150s": {
+      "all_gaps": 1921,
+      "excluded_150s_or_more": 98,
+      "count": 1823,
+      "min": 15,
+      "median": 21,
+      "max": 38
+    },
+    "start_gap_s_between_rounds_same_day": {
+      "min": 353,
+      "median": 553,
+      "max": 3102
+    }
   },
   "definitions": {
     "keep_rate": "kept/shown; suggestion and related-search entries containing the typed term, not search volume",
