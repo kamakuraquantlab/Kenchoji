@@ -1,8 +1,10 @@
 ---
 marketing: M09
 series_step: 2
-status: draft
+status: published
 channel: Zenn
+published_at: 2026-12-25T12:15:14+09:00
+canonical_url: https://zenn.dev/kamakuraquant/articles/3c978c8fb52e79
 category: 番外編
 topics: ["番外編", "暗号資産", "seo", "Google検索", "ライティング"]
 type: idea

@@ -15,7 +15,7 @@
 5. 人が公開を承認してから `articles/<slug>.md` を作り、下の「Zenn 自動デプロイ」の手順で公開します。
 6. 公開後の訂正は `assets/` の正本で行い、同じ slug の `articles/` を再生成して、承認された push で Zenn を更新します。
 
-`assets/05_one-day-sample/`・`assets/06_terminology/` と、対応する `articles/` の2ファイルは、この流れより前からある既存 slug のため、そのままの配置を保ちます。05は2026-11-27に公開承認済み、06は `published: false` のままです。
+`assets/05_one-day-sample/`・`assets/06_terminology/` と、対応する `articles/` の2ファイルは、この流れより前からある既存 slug のため、そのままの配置を保ちます。05は2026-11-27に公開承認済み、06は2026-12-25に公開しました。
 
 記事ごとの `assets/NN_slug/` には、本文を `draft.md` に置きます。
 分析を伴う記事には、スクリプト、必要なライブラリ、実行方法、測定対象の期間を記載します。
@@ -49,6 +49,7 @@
 | その値動きは、取引コストを超えられるか | 2026-10-29 | [読む](https://zenn.dev/kamakuraquant/articles/8426db0c74ebf1) | [本文](assets/03_spread-vol-triple-barrier/draft.md)・[スクリプトと集計結果](assets/03_spread-vol-triple-barrier/) |
 | Binance の先行は 1 年で変わったか — 2025 年 8 月と 2026 年 8 月を 100 ms で比べる | 2026-11-18 | [読む](https://zenn.dev/kamakuraquant/articles/1291db5844632f) | [本文](assets/04_binance-lead-lag/draft.md)・[スクリプトと集計結果](assets/04_binance-lead-lag/) |
 | Komachi で1日分のデータを取ってきて遊ぶ | 2026-11-27 | [読む](https://zenn.dev/kamakuraquant/articles/97a9941e5c0b0a) | [本文](assets/05_one-day-sample/draft.md)・[スクリプトと図](assets/05_one-day-sample/) |
+| 「暗号資産」と「仮想通貨」、どう使い分ける？ Google検索2,130回の観測から | 2026-12-25 | [読む](https://zenn.dev/kamakuraquant/articles/3c978c8fb52e79) | [本文](assets/06_terminology/draft.md)・[スクリプトと集計結果](assets/06_terminology/) |
 
 プロローグは今後の執筆方針を紹介する記事のため、分析スクリプトや数値の検証結果はありません。
 
@@ -70,3 +71,4 @@ Zenn の GitHub 連携による自動デプロイを有効にしています。
 | [articles/8426db0c74ebf1.md](articles/8426db0c74ebf1.md) | [assets/03_spread-vol-triple-barrier/](assets/03_spread-vol-triple-barrier/) | https://zenn.dev/kamakuraquant/articles/8426db0c74ebf1 |
 | [articles/1291db5844632f.md](articles/1291db5844632f.md) | [assets/04_binance-lead-lag/](assets/04_binance-lead-lag/) | https://zenn.dev/kamakuraquant/articles/1291db5844632f |
 | [articles/97a9941e5c0b0a.md](articles/97a9941e5c0b0a.md) | [assets/05_one-day-sample/](assets/05_one-day-sample/) | https://zenn.dev/kamakuraquant/articles/97a9941e5c0b0a |
+| [articles/3c978c8fb52e79.md](articles/3c978c8fb52e79.md) | [assets/06_terminology/](assets/06_terminology/) | https://zenn.dev/kamakuraquant/articles/3c978c8fb52e79 |

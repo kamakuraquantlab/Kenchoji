@@ -19,7 +19,7 @@ Kamakura から `assets/NN_short_title/` へ move されて（コピーではな
 - **一回限りの例外。** `assets/05_one-day-sample/`・`assets/06_terminology/` と
   `articles/97a9941e5c0b0a.md`・`articles/3c978c8fb52e79.md`
   は、この方針より前からある既存 slug としてそのまま保つ。05は2026-11-27に人が公開承認、
-  06は `published: false` のまま公開承認待ち。
+  06は2026-12-25に公開。
 
 This repo holds the published articles of 鎌倉クオンツラボ and the scripts, figures and
 results behind them. It is linked to Zenn through GitHub: **every push to `main`
